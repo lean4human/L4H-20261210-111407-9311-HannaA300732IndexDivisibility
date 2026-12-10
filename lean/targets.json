@@ -24,6 +24,30 @@
           "value": "对角系数消失的条件逐项确定了数列，并推出每个正下标处的系数都是该下标的倍数。"
         }
       },
+      "review": {
+        "boundary_cases": "The OEIS offset includes zero, EXAMPLE records linear coefficient one in the m=1 substitution, and PROG starts at m=2. The conclusion includes n=1.",
+        "correspondence": {
+          "conclusion": "At every natural index n ≥ 1 the corresponding integer coefficient is divisible by the integer image of n.",
+          "correspondence": "The frozen a300732Normalized contains the two initial equalities and the full diagonal hypothesis. The target quantifies over the qualifying series and asserts the divisibility in ℤ.",
+          "definitions": "The series is in ℤ[[x]], with a(j) equal to the coefficient of x^j. The quotient uses the inverse of the series with constant coefficient one.",
+          "hypotheses": "The degree-zero and degree-one coefficients equal one, and the degree-m coefficient of A(x/A(x)^(2m)) is zero at each m ≥ 2.",
+          "reviewer": "site-review-5_u9d6WxSBEvxRx5NjFVDXZWK88FjIPafMF2PySob3s",
+          "scope": "This registration concerns only A300732, with exponent 2m and positive-index divisibility. Related OEIS entries have distinct exponent functions or conclusions.",
+          "source_statement": "OEIS A300732 COMMENTS asks whether n divides a(n) for every n ≥ 1. The frozen README fixes that affirmative proposition."
+        },
+        "dependencies": "The frozen target imports Mathlib for its formal series operations. The fixed TrureTuring generating_equation, generating_unique and hanna_conjecture_a300732 provide the checked external correspondence and proof reference.",
+        "domains": "All series coefficients are integers. Series indices range over natural numbers, and positive indices are cast to integers for divisibility.",
+        "evidence": {
+          "audit_sha256": "674848b2a746764d2ed12729e96104efc7f304d73ee04a1cc520433d1cdb0016",
+          "owner_pull_request": 1,
+          "proposal_sha256": "72e38158c020d848c043367d61f900ca0609da49514f5e8873798bf790b523c2"
+        },
+        "nonvacuity": "At e(m)=2*m, the fixed generating_equation witnesses the normalized series and generating_unique identifies every series meeting the assumptions.",
+        "preparer": "site-publication-74664548688eb024fe4fe990f198a557d8af7d4b",
+        "reviewer": "site-review-5_u9d6WxSBEvxRx5NjFVDXZWK88FjIPafMF2PySob3s",
+        "source_sha256": "133f6550c4b5499548052b5a6d55e2940b54b5a052be038af4a17b073384a36a",
+        "target_digest": "b20e0b0f3176593681c75eb5ccfa5bd2a90048ac3aa23f9ecc7fc136f23ef4e1"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "74664548688eb024fe4fe990f198a557d8af7d4b",
         "sha256": "133f6550c4b5499548052b5a6d55e2940b54b5a052be038af4a17b073384a36a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b20e0b0f3176593681c75eb5ccfa5bd2a90048ac3aa23f9ecc7fc136f23ef4e1"
     }
   }
