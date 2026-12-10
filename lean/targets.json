@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111407-9311-HannaA300732IndexDivisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{j\\ge 0}a(j)x^j\\in\\mathbb{Z}[[x]]$ be the series with $a(0)=a(1)=1$ and\n$$\n[x^m]\\,A\\!\\left(\\frac{x}{A(x)^{2m}}\\right)=0\\qquad\\text{for every integer }m\\ge 2.\n$$\nProve that $n$ divides $a(n)$ for every integer $n\\ge 1$.",
+          "title": "Hanna’s OEIS A300732 conjecture on divisibility by the index",
+          "value": "A diagonal coefficient condition that only specifies the series recursively forces each term to be a multiple of its own index."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{j\\ge 0}a(j)x^j\\in\\mathbb{Z}[[x]]$ 是由 $a(0)=a(1)=1$ 和下列条件确定的形式幂级数。对每个整数 $m\\ge 2$，都有\n$$\n[x^m]\\,A\\!\\left(\\frac{x}{A(x)^{2m}}\\right)=0.\n$$\n证明对每个整数 $n\\ge 1$，都有 $n\\mid a(n)$。",
+          "title": "Hanna 关于 OEIS A300732 的下标整除猜想",
+          "value": "对角系数消失的条件逐项确定了数列，并推出每个正下标处的系数都是该下标的倍数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A300732, COMMENTS (%C), “Conjecture: n divides a(n) for n>=1.” OFFSET (%O) starts at 0. In EXAMPLE (%e), the displayed series starts with 1 + x and the n=1 row has degree-one coefficient 1. PROG (%p) initializes A=[1, 1] and starts the recurrence at i=2. These fix the vanishing condition from degree 2 onward.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited with the OEIS conjecture. TrureTuring’s fixed Lean development proves it for the normalized series selected by the example and program.",
+        "revision": "74664548688eb024fe4fe990f198a557d8af7d4b",
+        "sha256": "133f6550c4b5499548052b5a6d55e2940b54b5a052be038af4a17b073384a36a"
+      },
+      "state": "preparing",
+      "target_digest": "b20e0b0f3176593681c75eb5ccfa5bd2a90048ac3aa23f9ecc7fc136f23ef4e1"
+    }
+  }
 }
