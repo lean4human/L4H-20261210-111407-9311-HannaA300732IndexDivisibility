@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The formal series includes degree zero, matching the OEIS offset. The divisibility conclusion starts at degree one.",
+      "clause": "integer-formal-series",
+      "conclusion": "The target applies positive-index divisibility to coefficients of the same normalized series quantified at the beginning.",
+      "definitions": "PowerSeries ℤ models ℤ[[x]], and coeff j A is the integer denoted a(j) in the formal coefficient expansion.",
+      "dependencies": "Mathlib supplies the integer power series and coefficient definitions. The existence and uniqueness facts explain the correspondence to the OEIS series.",
+      "hypotheses": "The implication restricts the series to the two base coefficients and the diagonal equations stated in the README.",
+      "nonvacuity": "The fixed generating_equation gives an integer series satisfying the normalization, and generating_unique identifies every qualifying series with it.",
+      "quantifiers": "The coefficient indices j run over all natural numbers. The outer quantifier ranges over every integer formal series A subject to the normalization.",
+      "scope_and_credit": "The OEIS offset, DATA and EXAMPLE determine the sequence setting. Hanna is credited for the conjecture about this particular series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient makes A invertible. The linear coefficient is fixed at one, and the diagonal equations begin at degree two.",
+      "clause": "initial-coefficients",
+      "conclusion": "The two base values are assumptions on A used to express the normalized sequence and identify it with the fixed coefficient object.",
+      "definitions": "The left sides are the coefficients of x⁰ and x¹. Both equations use the integer one.",
+      "dependencies": "Mathlib coeff reads the integer entries. The equalities correspond to the first two conjuncts in a300732Normalized.",
+      "hypotheses": "The equalities give the initial values in EXAMPLE and in the PARI initialization A=[1, 1].",
+      "nonvacuity": "The specification generating_equation includes these exact coefficients, so the simultaneous initial conditions are witnessed.",
+      "quantifiers": "For each candidate A, both coefficient equations are required as conjuncts before any diagonal condition is imposed.",
+      "scope_and_credit": "These initial values come from Hanna’s OEIS DATA, EXAMPLE and PROG. Their Lean expression records the same normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first enforced equation is at m=2, as in the EXAMPLE table and the beginning of the PARI recurrence.",
+      "clause": "diagonal-vanishing",
+      "conclusion": "The required diagonal coefficient is zero, with the same A used in the outer series and the powered denominator.",
+      "definitions": "The outer series is A, the inner series is X times the inverse of A to the power 2*m, and coeff m extracts the diagonal entry.",
+      "dependencies": "Lean uses PowerSeries.subst and invOfUnit from Mathlib. The formal unit inverse power implements the displayed denominator.",
+      "hypotheses": "The constant and linear coefficients are both one. The inner series has zero constant term because of the factor X.",
+      "nonvacuity": "The fixed generating_equation at e(m)=2*m provides a series satisfying every equation, and generating_unique fixes the series.",
+      "quantifiers": "Every integer m at least two corresponds to exactly one natural m with 1 < m, and the target imposes the equality for each such m.",
+      "scope_and_credit": "The exponent 2*m belongs to A300732. The vanishing threshold follows its EXAMPLE and PROG together with the printed NAME exponent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inner series has linear coefficient one, which also explains the degree-one coefficient observed for the outer composition.",
+      "clause": "unit-quotient",
+      "conclusion": "The inner series equals x divided by A(x) raised to 2m, with the division interpreted through the unit inverse.",
+      "definitions": "The constant coefficient equation makes invOfUnit A 1 the series inverse of A, and X is the series x.",
+      "dependencies": "The Mathlib unit inverse and power series substitution provide the formal meaning of this coefficient operation.",
+      "hypotheses": "The unit argument one is justified by coeff 0 A = 1. Multiplication by X makes the substitution argument have zero constant term.",
+      "nonvacuity": "The fixed generating_equation witnesses the unit constant coefficient and the corresponding well-defined substitutions.",
+      "quantifiers": "For each normalized A and degree m in the diagonal condition, the quotient is formed in the integer formal series ring.",
+      "scope_and_credit": "The README interprets the quotient used in OEIS NAME, EXAMPLE and PROG inside the stated ring ℤ[[x]].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In EXAMPLE the n=1 row has degree-one coefficient one and the n=2 row has degree-two coefficient zero. PROG starts at i=2.",
+      "clause": "degree-one-boundary",
+      "conclusion": "The target imposes diagonal vanishing from degree two and retains the separate positive-index divisibility range.",
+      "definitions": "Since the inner series starts with x and a(1)=1, the composition also has linear coefficient one.",
+      "dependencies": "The normalization uses the fixed generating_equation and generating_unique at e(m)=2*m to relate the source convention to the Lean object.",
+      "hypotheses": "The README reports the printed NAME boundary and explicitly adopts the threshold supported by the example and program.",
+      "nonvacuity": "At the adopted threshold generating_equation supplies a witness. Imposing degree-one vanishing would conflict with the base coefficients.",
+      "quantifiers": "The strict bound 1 < m in the diagonal hypothesis excludes exactly degrees zero and one from the natural indices.",
+      "scope_and_credit": "The boundary correction is disclosed as an editorial reading of Hanna’s OEIS entry, supported directly by its EXAMPLE and PROG.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case n=1 is included, with a(1)=1. The initial coefficient a(0)=1 is outside the divisibility claim.",
+      "clause": "positive-index-divisibility",
+      "conclusion": "The target concludes that a(n) is an integer multiple of n in the direction stated by OEIS COMMENTS.",
+      "definitions": "Lean casts the natural index n to ℤ as the divisor. The degree-n coefficient coeff n A is the integer dividend.",
+      "dependencies": "The formal proof uses generating_unique to identify A, then hanna_conjecture_a300732 and coeff_mk to read the corresponding coefficient.",
+      "hypotheses": "The only sequence hypothesis is the fixed normalization. The index condition is 1 ≤ n with no additional bound.",
+      "nonvacuity": "The fixed construction provides the normalized series, so the conclusion applies to the intended coefficients at every positive index.",
+      "quantifiers": "The assertion quantifies over every integer n at least one, represented by natural indices satisfying 1 ≤ n.",
+      "scope_and_credit": "Hanna’s COMMENTS gives the exact conjecture. TrureTuring’s fixed declaration supplies the later formal proof of this entire positive-index assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "72e38158c020d848c043367d61f900ca0609da49514f5e8873798bf790b523c2",
+  "repository": "lean4human/L4H-20261210-111407-9311-HannaA300732IndexDivisibility",
+  "reviewer_operation": "site-review-5_u9d6WxSBEvxRx5NjFVDXZWK88FjIPafMF2PySob3s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README fixes the integer coefficient domain, both initial coefficients, the unit inverse substitution with exponent 2m, the degree-two vanishing threshold and the full positive-index divisibility conclusion. All are anchored to the frozen Lean text. OEIS EXAMPLE and PROG justify the disclosed correction to NAME, and COMMENTS fixes the direction and lower bound of the conjecture. The A300732 entry contains one conjecture.",
+  "source_digest": "133f6550c4b5499548052b5a6d55e2940b54b5a052be038af4a17b073384a36a",
+  "target_id": "proposition"
+}
